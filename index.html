@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apex Mobile Store</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,#000000,#120018,#1a0025);
+      color:#f9fafb;
+    }
+
+    /* Welcome Animation */
+    .loader{
+      position:fixed;
+      inset:0;
+      background:radial-gradient(circle,#000000,#1a0025);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      z-index:9999;
+      animation:fadeOut 1.2s ease forwards;
+      animation-delay:3.5s;
+    }
+    .loader h1{
+      color:#fb7185;
+      font-size:2.2rem;
+      text-align:center;
+      animation:glow 1.5s infinite alternate;
+    }
+    .loader p{
+      margin-top:15px;
+      font-size:1.4rem;
+      opacity:0;
+      animation:slideUp 1s ease forwards;
+      animation-delay:1.8s;
+    }
+    @keyframes glow{
+      from{ text-shadow:0 0 10px #fb7185; }
+      to{ text-shadow:0 0 30px #ec4899,0 0 50px #fb7185; }
+    }
+    @keyframes slideUp{
+      from{ transform:translateY(20px); opacity:0; }
+      to{ transform:translateY(0); opacity:1; }
+    }
+    @keyframes fadeOut{
+      to{ opacity:0; visibility:hidden; }
+    }
+
+    header{
+      text-align:center;
+      padding:40px 15px 20px;
+    }
+    header h2{
+      color:#fb7185;
+      font-size:2rem;
+    }
+
+    .container{
+      max-width:480px;
+      margin:auto;
+      padding:15px;
+    }
+    .card{
+      background:#050008;
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 0 25px rgba(236,72,153,0.3);
+    }
+    .item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 0;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      font-size:0.95rem;
+    }
+    .item:last-child{ border-bottom:none; }
+
+    button{
+      background:linear-gradient(135deg,#ec4899,#fb7185);
+      border:none;
+      color:white;
+      padding:8px 14px;
+      border-radius:12px;
+      font-size:0.85rem;
+      cursor:pointer;
+    }
+    button:active{ transform:scale(0.95); }
+
+    footer{
+      text-align:center;
+      padding:15px;
+      font-size:0.8rem;
+      opacity:0.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div class="loader">
+    <h1>Welcome to Apex Store</h1>
+    <p>🏹 Apex Mobile 🏹</p>
+  </div>
+
+  <header>
+    <h2>Apex Mobile</h2>
+  </header>
+
+  <div class="container">
+    <div class="card">
+
+      <div class="item">✨ iPhone 5s - 4000 (32GB)
+        <button onclick="order('iPhone 5s - 32GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 6s - 6000 (32GB)
+        <button onclick="order('iPhone 6s - 32GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 6s Plus - 8000 (128GB)
+        <button onclick="order('iPhone 6s Plus - 128GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 7 - 8000 (64GB)
+        <button onclick="order('iPhone 7 - 64GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 7 Plus - 12000 (64GB)
+        <button onclick="order('iPhone 7 Plus - 64GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 8 - 14000 (128GB)
+        <button onclick="order('iPhone 8 - 128GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 8 Plus - 18000 (128GB)
+        <button onclick="order('iPhone 8 Plus - 128GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone X - 34000 (64GB)
+        <button onclick="order('iPhone X - 64GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 11 - 36000 (64GB)
+        <button onclick="order('iPhone 11 - 64GB')">Order Now</button>
+      </div>
+      <div class="item">✨ iPhone 12 Pro - 62000 (128GB)
+        <button onclick="order('iPhone 12 Pro - 128GB')">Order Now</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>© 2025 Apex Mobile</footer>
+
+  <script>
+    function order(phone){
+      const number = '0763287027';
+      const text = `Hello Apex Mobile, I want to order: ${phone}`;
+      const url = `https://wa.me/94${number.substring(1)}?text=${encodeURIComponent(text)}`;
+      window.location.href = url;
+    }
+  </script>
+
+</body>
+</html>
